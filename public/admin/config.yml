@@ -43,12 +43,13 @@ collections:
       - { name: date, label: 日期, widget: hidden, default: '{{datetime}}' }
       - { name: category, label: 分类, widget: string, default: 课程 }
       - { name: order, label: 排序, widget: number, required: false, value_type: int }
-      - { name: cover, label: 封面图, widget: image, required: false }
+      - { name: cover, label: 封面图, widget: image, required: false, accept: '.jpg,.jpeg,.png,.webp,.gif,.avif' }
       - name: files
         label: 课程文件（可多选：PDF、PPT、图片等）
         widget: file
         multiple: true
         required: false
+        accept: '.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.webp'
         media_folder: /public/course/files
         public_folder: /course/files
       - { name: tags, label: 标签, widget: list, required: false, default: [] }
@@ -69,7 +70,7 @@ collections:
       - { name: date, label: 日期, widget: hidden, default: '{{datetime}}' }
       - { name: category, label: 分类, widget: string, default: 随笔 }
       - { name: tags, label: 标签, widget: list, required: false, default: [] }
-      - { name: cover, label: 封面图, widget: image, required: false }
+      - { name: cover, label: 封面图, widget: image, required: false, accept: '.jpg,.jpeg,.png,.webp,.gif,.avif' }
       - { name: url, label: 外部链接, widget: string, required: false }
       - { name: draft, label: 草稿（不显示）, widget: boolean, default: false, required: false }
       - { name: body, label: 正文, widget: markdown, required: false }
@@ -93,10 +94,11 @@ collections:
         label: 音频文件（MP3 / WAV）
         widget: file
         required: false
+        accept: '.mp3,.wav,.m4a,.ogg,.flac'
         media_folder: /public/music/audio
         public_folder: /music/audio
       - { name: url, label: 外部收听链接, widget: string, required: false }
-      - { name: cover, label: 封面图, widget: image, required: false }
+      - { name: cover, label: 封面图, widget: image, required: false, accept: '.jpg,.jpeg,.png,.webp,.gif,.avif' }
       - { name: tags, label: 标签, widget: list, required: false, default: [] }
       - name: links
         label: 外部链接列表
@@ -110,6 +112,7 @@ collections:
         label: 视频（小文件，可选）
         widget: file
         required: false
+        accept: '.mp4,.webm'
         media_folder: /public/music/videos
         public_folder: /music/videos
       - { name: draft, label: 草稿（不显示）, widget: boolean, default: false, required: false }
@@ -139,7 +142,7 @@ collections:
           - { name: title, label: 浏览器标题, widget: string }
           - { name: tagline, label: 首页小字（可留空）, widget: string, required: false }
           - { name: description, label: 网站描述, widget: text }
-          - { name: heroImage, label: 首页背景图, widget: image, required: false }
+          - { name: heroImage, label: 首页背景图, widget: image, required: false, accept: '.jpg,.jpeg,.png,.webp,.gif,.avif' }
           - name: socials
             label: 社交链接（圆钮）
             widget: list
