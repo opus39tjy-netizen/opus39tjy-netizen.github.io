@@ -69,13 +69,17 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).hre
       };
 
       const copyUrl = async (url: string) => {
+        let copied = false;
         try {
           if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(url);
-          } else {
-            throw new Error('clipboard unavailable');
+            copied = true;
           }
         } catch {
+          copied = false;
+        }
+
+        if (!copied) {
           const textarea = document.createElement('textarea');
           textarea.value = url;
           textarea.setAttribute('readonly', '');
@@ -84,20 +88,25 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).hre
           document.body.appendChild(textarea);
           textarea.select();
           try {
-            document.execCommand('copy');
+            copied = document.execCommand('copy');
           } catch {
-            // ignore
+            copied = false;
           }
           document.body.removeChild(textarea);
         }
-        showToast('链接已复制');
+
+        showToast(copied ? '链接已复制' : '复制失败，请手动复制');
       };
 
       button.addEventListener('click', async () => {
         const url = host.dataset.shareUrl || window.location.href;
         const title = host.dataset.shareTitle || document.title;
+        const isTouchDevice =
+          window.matchMedia('(pointer: coarse)').matches &&
+          !window.matchMedia('(hover: hover)').matches;
 
-        if (typeof navigator.share === 'function') {
+        // 手机端优先调用系统分享；电脑端直接复制链接
+        if (isTouchDevice && typeof navigator.share === 'function') {
           try {
             await navigator.share({ title, text: title, url });
             showToast('已分享');
