@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
+import CourseSidebar from '../../components/CourseSidebar.astro';
+import { getCourse } from '../../lib/content';
 
 export async function getStaticPaths() {
   const entries = await getCollection('course', ({ data }) => !data.draft);
@@ -13,8 +15,9 @@ export async function getStaticPaths() {
 
 type Props = { entry: CollectionEntry<'course'> };
 const { entry } = Astro.props as Props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const files = entry.data.files ?? [];
+const allCourses = await getCourse();
 ---
 
 <ContentLayout
@@ -25,7 +28,15 @@ const files = entry.data.files ?? [];
   tags={entry.data.tags}
   cover={entry.data.cover}
   comments={true}
+  layout="docs"
+  headings={headings}
 >
+  <CourseSidebar
+    slot="sidebar"
+    entries={allCourses}
+    currentId={entry.id}
+  />
+
   {
     files.length > 0 && (
       <div slot="links" class="reveal mb-10">

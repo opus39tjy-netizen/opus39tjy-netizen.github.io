@@ -1,0 +1,35 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<aside class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2 text-sm">
+  <p class="mb-3 text-[0.78rem] font-medium uppercase tracking-[0.16em] text-ink-mute">
+    目录
+  </p>
+  <nav aria-label="页面目录">
+    <ul class="space-y-1.5 border-l border-line pl-3">
+      {
+        headings.map((heading) => (
+          <li class:list={[heading.depth >= 3 && 'pl-3']}>
+            <a
+              href={`#${heading.slug}`}
+              class="block py-0.5 text-[0.86rem] leading-relaxed text-ink-soft transition-colors hover:text-accent-strong"
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</aside>

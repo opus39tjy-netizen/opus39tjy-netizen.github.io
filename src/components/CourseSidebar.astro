@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entries: CollectionEntry<'course'>[];
+  currentId?: string;
+}
+
+const { entries, currentId } = Astro.props;
+
+const grouped = new Map<string, CollectionEntry<'course'>[]>();
+for (const entry of entries) {
+  const key = entry.data.category || '未分类';
+  grouped.set(key, [...(grouped.get(key) ?? []), entry]);
+}
+
+const groups = [...grouped.entries()].map(([category, items]) => ({
+  category,
+  items: [...items].sort(
+    (a, b) =>
+      (a.data.order ?? 999) - (b.data.order ?? 999) ||
+      b.data.date.valueOf() - a.data.date.valueOf()
+  ),
+}));
+---
+
+<aside class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
+  <a
+    href="/course"
+    class="inline-block rounded-md px-2 py-1.5 text-[0.95rem] font-medium tracking-wide text-ink transition-colors hover:text-accent-strong"
+  >
+    课程笔记
+  </a>
+
+  {
+    groups.length > 0 && (
+      <ul class="mt-2 space-y-2">
+        {groups.map((group) => (
+          <li>
+            <details open class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 text-[0.92rem] font-medium text-ink transition-colors hover:bg-accent/10 [&::-webkit-details-marker]:hidden">
+                <span>{group.category}</span>
+                <svg
+                  class="h-3.5 w-3.5 shrink-0 text-ink-mute transition-transform duration-300 group-open:rotate-180"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 7.5 10 12.5 15 7.5" />
+                </svg>
+              </summary>
+              <ul class="ml-2 mt-1 space-y-0.5 border-l border-line pl-2.5">
+                {group.items.map((item) => (
+                  <li>
+                    <a
+                      href={`/course/${item.id}`}
+                      aria-current={item.id === currentId ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-md px-2 py-1.5 text-[0.9rem] leading-snug transition-colors',
+                        item.id === currentId
+                          ? 'bg-accent/10 font-medium text-accent-strong'
+                          : 'text-ink-soft hover:bg-accent/10 hover:text-ink',
+                      ]}
+                    >
+                      {item.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</aside>
