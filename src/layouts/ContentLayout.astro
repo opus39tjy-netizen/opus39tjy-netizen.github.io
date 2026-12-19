@@ -39,6 +39,8 @@ const tocHeadings = headings.filter(
   (heading) => heading.depth >= 2 && heading.depth <= 3
 );
 const isDocs = layout === 'docs';
+// 只有带日期的内容条目（课程/文章/音乐）才显示分享按钮，关于页等静态页不显示
+const showShare = Boolean(date);
 ---
 
 <BaseLayout title={title} description={description}>
@@ -86,23 +88,27 @@ const isDocs = layout === 'docs';
             </p>
           )
         }
-        <div class="mt-6 flex flex-wrap items-center gap-3 text-[0.85rem] text-ink-mute">
-          {dateLabel && <time datetime={dateLabel}>{dateLabel}</time>}
-          {
-            tags.length > 0 && (
-              <ul class="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <li class="rounded-full bg-accent/10 px-3 py-1 text-[0.7rem] uppercase tracking-[0.14em] text-accent-strong">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          <div class="ml-auto">
-            <ShareButton title={title} />
-          </div>
-        </div>
+        {
+          (dateLabel || tags.length > 0 || showShare) && (
+            <div class="mt-6 flex flex-wrap items-center gap-3 text-[0.85rem] text-ink-mute">
+              {dateLabel && <time datetime={dateLabel}>{dateLabel}</time>}
+              {tags.length > 0 && (
+                <ul class="flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <li class="rounded-full bg-accent/10 px-3 py-1 text-[0.7rem] uppercase tracking-[0.14em] text-accent-strong">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {showShare && (
+                <div class="ml-auto">
+                  <ShareButton title={title} />
+                </div>
+              )}
+            </div>
+          )
+        }
       </header>
 
       {
