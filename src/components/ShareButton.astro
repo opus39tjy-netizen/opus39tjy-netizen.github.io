@@ -1,0 +1,119 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const shareUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+---
+
+<div
+  class="relative inline-flex items-center gap-2"
+  data-share
+  data-share-url={shareUrl}
+  data-share-title={title}
+>
+  <button
+    type="button"
+    data-share-btn
+    aria-label="分享本页"
+    class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/70 px-3 py-1.5 text-[0.82rem] text-ink-soft transition-all duration-300 ease-gentle hover:-translate-y-0.5 hover:text-accent-strong hover:shadow-soft"
+  >
+    <svg
+      class="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3v12"></path>
+      <path d="m8 7 4-4 4 4"></path>
+      <path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path>
+    </svg>
+    <span data-share-label>分享</span>
+  </button>
+  <span
+    class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[0.76rem] text-white opacity-0 shadow-soft transition-opacity duration-200"
+    data-share-toast
+    role="status"
+    aria-live="polite"
+  >
+  </span>
+</div>
+
+<script>
+  function initShare() {
+    document.querySelectorAll<HTMLElement>('[data-share]').forEach((host) => {
+      if (host.dataset.ready === 'true') return;
+      host.dataset.ready = 'true';
+
+      const button = host.querySelector<HTMLButtonElement>('[data-share-btn]');
+      const label = host.querySelector<HTMLElement>('[data-share-label]');
+      const toast = host.querySelector<HTMLElement>('[data-share-toast]');
+      if (!button || !label || !toast) return;
+
+      let toastTimer: number | undefined;
+
+      const showToast = (message: string) => {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2000);
+      };
+
+      const copyUrl = async (url: string) => {
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            throw new Error('clipboard unavailable');
+          }
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = url;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+          } catch {
+            // ignore
+          }
+          document.body.removeChild(textarea);
+        }
+        showToast('链接已复制');
+      };
+
+      button.addEventListener('click', async () => {
+        const url = host.dataset.shareUrl || window.location.href;
+        const title = host.dataset.shareTitle || document.title;
+
+        if (typeof navigator.share === 'function') {
+          try {
+            await navigator.share({ title, text: title, url });
+            showToast('已分享');
+            return;
+          } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') {
+              return;
+            }
+          }
+        }
+
+        await copyUrl(url);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initShare);
+  initShare();
+</script>

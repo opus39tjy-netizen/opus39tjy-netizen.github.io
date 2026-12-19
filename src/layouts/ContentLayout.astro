@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Comments from '../components/Comments.astro';
+import ShareButton from '../components/ShareButton.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 
 interface Heading {
@@ -85,22 +86,23 @@ const isDocs = layout === 'docs';
             </p>
           )
         }
-        {
-          (dateLabel || tags.length > 0) && (
-            <div class="mt-6 flex flex-wrap items-center gap-3 text-[0.85rem] text-ink-mute">
-              {dateLabel && <time datetime={dateLabel}>{dateLabel}</time>}
-              {tags.length > 0 && (
-                <ul class="flex flex-wrap gap-2">
-                  {tags.map((tag) => (
-                    <li class="rounded-full bg-accent/10 px-3 py-1 text-[0.7rem] uppercase tracking-[0.14em] text-accent-strong">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )
-        }
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-[0.85rem] text-ink-mute">
+          {dateLabel && <time datetime={dateLabel}>{dateLabel}</time>}
+          {
+            tags.length > 0 && (
+              <ul class="flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <li class="rounded-full bg-accent/10 px-3 py-1 text-[0.7rem] uppercase tracking-[0.14em] text-accent-strong">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          <div class="ml-auto">
+            <ShareButton title={title} />
+          </div>
+        </div>
       </header>
 
       {
