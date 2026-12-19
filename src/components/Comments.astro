@@ -6,7 +6,7 @@ const configured = Boolean(giscus.repoId) && Boolean(giscus.categoryId);
 
 {
   configured && (
-    <section class="reveal mt-20 border-t border-line pt-10">
+    <section class="mt-20 border-t border-line pt-10">
       <h2 class="text-[1.2rem] font-medium tracking-[-0.01em]">评论</h2>
       <div
         class="mt-6"
@@ -24,6 +24,22 @@ const configured = Boolean(giscus.repoId) && Boolean(giscus.categoryId);
         data-lang="zh-CN"
       >
       </div>
+      <p
+        class="mt-4 text-[0.88rem] leading-relaxed text-ink-mute"
+        data-giscus-fallback
+      >
+        评论加载中……如果长时间没有显示，可能是当前网络无法访问
+        giscus.app。你也可以前往
+        <a
+          href={`https://github.com/${giscus.repo}/discussions`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent-strong underline underline-offset-2"
+        >
+          GitHub Discussions
+        </a>
+        查看或参与讨论。
+      </p>
     </section>
   )
 }
@@ -65,3 +81,9 @@ const configured = Boolean(giscus.repoId) && Boolean(giscus.categoryId);
   document.addEventListener('astro:page-load', mountGiscus);
   mountGiscus();
 </script>
+
+<style is:global>
+  [data-giscus]:has(iframe.giscus-frame) + [data-giscus-fallback] {
+    display: none;
+  }
+</style>
