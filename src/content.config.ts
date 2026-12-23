@@ -33,6 +33,8 @@ const links = z
   .array(z.object({ label: z.string(), href: httpUrl }))
   .default([]);
 
+const fileList = z.array(localOrHttpUrl).default([]);
+
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
   schema: baseFields,
@@ -52,6 +54,7 @@ const course = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/course' }),
   schema: baseFields.extend({
     order: z.preprocess(emptyToUndefined, z.number().optional()),
+    files: fileList,
   }),
 });
 

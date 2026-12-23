@@ -44,6 +44,14 @@ collections:
       - { name: category, label: 分类, widget: string, default: 课程 }
       - { name: order, label: 排序, widget: number, required: false, value_type: int }
       - { name: cover, label: 封面图, widget: image, required: false, accept: '.jpg,.jpeg,.png,.webp,.gif,.avif' }
+      - name: files
+        label: 课程文件（可多选：PDF、PPT、图片等）
+        widget: file
+        multiple: true
+        required: false
+        accept: '.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.webp'
+        media_folder: /public/course/files
+        public_folder: /course/files
       - { name: tags, label: 标签, widget: list, required: false, default: [] }
       - { name: body, label: 正文（可插入图片）, widget: markdown, required: false }
 
