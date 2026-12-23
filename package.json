@@ -11,8 +11,15 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.5.2",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
     "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
   }
 }

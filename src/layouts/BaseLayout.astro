@@ -1,5 +1,6 @@
 ---
 import '../styles/app.css';
+import 'katex/dist/katex.min.css';
 import { ClientRouter } from 'astro:transitions';
 import AmbientBackground from '../components/AmbientBackground.astro';
 import Nav from '../components/Nav.astro';
@@ -9,11 +10,15 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, image } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.title;
 const pathname = Astro.url.pathname;
+const siteOrigin = Astro.site ?? Astro.url.origin;
+const canonicalURL = new URL(pathname, siteOrigin).href;
+const imageURL = new URL(image || site.heroImage || '/images/wallpaper.jpg', siteOrigin).href;
 ---
 
 <!doctype html>
@@ -28,6 +33,18 @@ const pathname = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <ClientRouter />
