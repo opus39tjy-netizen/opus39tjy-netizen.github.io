@@ -225,12 +225,17 @@ body {
   box-shadow: 0 1px 2px rgba(24, 25, 28, 0.04);
 }
 
+.opus-cover {
+  background: #f6f7f8;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+
 .opus-cover img {
   display: block;
   width: 100%;
-  height: 228px;
-  object-fit: cover;
-  border-radius: 6px 6px 0 0;
+  height: auto;
+  object-fit: contain;
 }
 
 .opus-title-block {
@@ -285,6 +290,19 @@ body {
 
 .writing-reader .prose .diary p + p {
   margin-top: 24px;
+}
+
+/* 日记：每一天之间加一条不显眼的分隔线（不打断同一天内空行分开的段落） */
+.writing-reader .diary p:has(> strong:first-child) {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #edf0f2;
+}
+
+.writing-reader .diary p:has(> strong:first-child):first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .writing-reader .prose strong {
