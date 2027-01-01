@@ -86,6 +86,15 @@ body {
   text-indent: 2em;
 }
 
+/* 日记：严格沿用原 Word 的分行与空行，日期与正文同字号、加粗 */
+.prose .diary p {
+  text-indent: 0;
+}
+
+.prose .diary p + p {
+  margin-top: 1.35em;
+}
+
 .prose li > p,
 .prose li p,
 .prose blockquote p,
