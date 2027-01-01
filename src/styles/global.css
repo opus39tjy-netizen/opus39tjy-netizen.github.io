@@ -249,9 +249,9 @@ body {
 .opus-title {
   margin: 0;
   color: #18191c;
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 36px;
+  line-height: 42px;
   letter-spacing: 0;
   word-break: break-word;
 }
@@ -414,9 +414,9 @@ body {
   }
 
   .opus-title {
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 700;
-    line-height: 31px;
+    line-height: 36px;
   }
 
   .opus-desc {
