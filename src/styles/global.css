@@ -234,14 +234,23 @@ body {
 }
 
 .opus-title-block {
-  padding: 20px 56px 0;
+  padding: 20px 56px;
 }
 
 .opus-sheet:not(.has-cover) .opus-title-block {
   padding-top: 40px;
 }
 
+.opus-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .opus-title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   color: #18191c;
   font-size: 24px;
@@ -251,64 +260,16 @@ body {
   word-break: break-word;
 }
 
+.opus-share {
+  flex: none;
+  padding-top: 2px;
+}
+
 .opus-desc {
   margin: 8px 0 0;
   color: #61666d;
   font-size: 15px;
   line-height: 24px;
-}
-
-.opus-author {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 56px;
-}
-
-.opus-author-left {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.opus-avatar {
-  display: grid;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #c9c2e8, #aec7e0 55%, #b8dde3);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.opus-author-info {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  padding-left: 16px;
-}
-
-.opus-author-name {
-  color: #18191c;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 24px;
-}
-
-.opus-author-pub {
-  padding-top: 2px;
-  color: #9499a0;
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.opus-author-right {
-  flex: none;
 }
 
 .writing-reader [data-share-btn] {
@@ -460,7 +421,7 @@ body {
 
   .opus-title-block,
   .opus-sheet:not(.has-cover) .opus-title-block {
-    padding: 13px 12px 0;
+    padding: 13px 12px 12px;
   }
 
   .opus-title {
@@ -470,35 +431,9 @@ body {
   }
 
   .opus-desc {
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 15px;
     line-height: 24px;
-  }
-
-  .opus-author {
-    padding: 12px;
-  }
-
-  .opus-avatar {
-    width: 40px;
-    height: 40px;
-    font-size: 17px;
-  }
-
-  .opus-author-info {
-    padding-left: 12px;
-  }
-
-  .opus-author-name {
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 21px;
-  }
-
-  .opus-author-pub {
-    padding-top: 1px;
-    font-size: 12px;
-    line-height: 17px;
   }
 
   .writing-reader .prose {
