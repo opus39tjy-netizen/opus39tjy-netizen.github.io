@@ -50,7 +50,7 @@ export async function getRecent(limit = 4): Promise<RecentItem[]> {
     ...writing.map((entry) => ({
       title: entry.data.title,
       description: entry.data.description,
-      category: entry.data.category,
+      category: '',
       kind: '文章',
       date: entry.data.date,
       href: `/writing/${entry.id}`,

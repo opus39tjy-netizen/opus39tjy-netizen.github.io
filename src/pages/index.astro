@@ -120,7 +120,7 @@ const socials = (site.socials ?? []).map((social) => ({
                 </div>
                 <div class="min-w-0 flex-1 py-1">
                   <div class="text-[0.72rem] uppercase tracking-[0.14em] text-ink-mute">
-                    {item.kind} · {item.category} · {formatDate(item.date)}
+                    {item.kind}{item.category ? ` · ${item.category}` : ''} · {formatDate(item.date)}
                   </div>
                   <h2 class="mt-1.5 line-clamp-2 text-[1.02rem] font-medium leading-[1.4] tracking-[-0.01em] transition-colors duration-300 group-hover:text-accent-strong">
                     {item.title}

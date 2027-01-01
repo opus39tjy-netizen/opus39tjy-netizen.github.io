@@ -39,8 +39,8 @@ const tocHeadings = headings.filter(
   (heading) => heading.depth >= 2 && heading.depth <= 3
 );
 const isDocs = layout === 'docs';
-// 只有带日期的内容条目（课程/文章/音乐）才显示分享按钮，关于页等静态页不显示
-const showShare = Boolean(date);
+// 只有带日期的普通内容条目（音乐）才显示分享按钮；课程 docs 布局和关于页不显示
+const showShare = Boolean(date) && !isDocs;
 ---
 
 <BaseLayout title={title} description={description} image={cover}>

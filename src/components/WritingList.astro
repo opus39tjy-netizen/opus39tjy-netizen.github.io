@@ -37,7 +37,7 @@ const { posts } = Astro.props;
                 {post.data.title}
               </span>
               <span class="whitespace-nowrap text-[0.85rem] tabular-nums text-ink-mute">
-                {post.data.category} · {formatDate(post.data.date)}
+                {formatDate(post.data.date)}
               </span>
             </div>
             {post.data.description && (

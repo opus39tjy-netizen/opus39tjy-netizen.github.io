@@ -1,7 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Comments from '../components/Comments.astro';
-import ShareButton from '../components/ShareButton.astro';
 
 interface Props {
   title: string;
@@ -32,12 +31,7 @@ const hasTags = tags.length > 0;
 
       <header class="opus-header">
         <div class="opus-title-block">
-          <div class="opus-title-row">
-            <h1 class="opus-title">{title}</h1>
-            <div class="opus-share">
-              <ShareButton title={title} />
-            </div>
-          </div>
+          <h1 class="opus-title">{title}</h1>
           {description && <p class="opus-desc">{description}</p>}
         </div>
       </header>

@@ -37,7 +37,7 @@ const fileList = z.array(localOrHttpUrl).default([]);
 
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
-  schema: baseFields,
+  schema: baseFields.omit({ category: true }),
 });
 
 const music = defineCollection({
