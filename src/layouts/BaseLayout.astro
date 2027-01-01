@@ -11,9 +11,15 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  bodyClass?: string;
 }
 
-const { title, description = site.description, image } = Astro.props;
+const {
+  title,
+  description = site.description,
+  image,
+  bodyClass = '',
+} = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.title;
 const pathname = Astro.url.pathname;
 const siteOrigin = Astro.site ?? Astro.url.origin;
@@ -54,7 +60,10 @@ const imageURL = new URL(image || site.heroImage || '/images/wallpaper.jpg', sit
   </head>
 
   <body
-    class="min-h-screen bg-canvas font-sans text-ink antialiased"
+    class:list={[
+      'min-h-screen bg-canvas font-sans text-ink antialiased',
+      bodyClass,
+    ]}
   >
     <span id="page-top" aria-hidden="true"></span>
     <AmbientBackground />

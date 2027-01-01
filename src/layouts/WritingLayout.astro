@@ -1,0 +1,95 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Comments from '../components/Comments.astro';
+import ShareButton from '../components/ShareButton.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  date?: Date;
+  category?: string;
+  tags?: string[];
+  cover?: string;
+}
+
+const {
+  title,
+  description = '',
+  date,
+  category = '',
+  tags = [],
+  cover,
+} = Astro.props;
+
+const pad = (value: number) => String(value).padStart(2, '0');
+const dateLabel = date
+  ? `${date.getUTCFullYear()}年${pad(date.getUTCMonth() + 1)}月${pad(date.getUTCDate())}日`
+  : undefined;
+const dateISO = date ? date.toISOString().slice(0, 10) : undefined;
+const avatarText = site.name.trim().charAt(0).toUpperCase() || 'O';
+const pills = [category, ...tags].filter(Boolean);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={cover}
+  bodyClass="writing-reader-page"
+>
+  <article class="writing-reader">
+    <div class:list={['opus-sheet', { 'has-cover': Boolean(cover) }]}>
+      {
+        cover && (
+          <div class="opus-cover">
+            <img src={cover} alt={title} loading="eager" />
+          </div>
+        )
+      }
+
+      <header class="opus-header">
+        <div class="opus-title-block">
+          <h1 class="opus-title">{title}</h1>
+          {description && <p class="opus-desc">{description}</p>}
+        </div>
+
+        <div class="opus-author">
+          <div class="opus-author-left">
+            <span class="opus-avatar" aria-hidden="true">{avatarText}</span>
+            <div class="opus-author-info">
+              <span class="opus-author-name">{site.name}</span>
+              {
+                dateLabel && (
+                  <time class="opus-author-pub" datetime={dateISO}>
+                    {dateLabel}
+                  </time>
+                )
+              }
+            </div>
+          </div>
+          <div class="opus-author-right">
+            <ShareButton title={title} />
+          </div>
+        </div>
+      </header>
+
+      <div class="prose opus-prose">
+        <slot />
+      </div>
+
+      {
+        pills.length > 0 && (
+          <div class="opus-tags">
+            {pills.map((tag) => (
+              <span class="opus-tag">{tag}</span>
+            ))}
+          </div>
+        )
+      }
+
+      <div class="opus-comments">
+        <Comments />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
