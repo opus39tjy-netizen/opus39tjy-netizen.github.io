@@ -36,7 +36,12 @@ const links = z
 const fileList = z.array(localOrHttpUrl).default([]);
 
 const writing = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/writing',
+    // 保留文件名大小写，让文章 URL 与文件名一致（如 Diary.md → /writing/Diary/）
+    generateId: ({ entry }) => entry.replace(/\.md$/i, ''),
+  }),
   schema: baseFields.omit({ category: true }),
 });
 
